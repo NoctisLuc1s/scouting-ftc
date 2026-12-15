@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Technomancers 26978 · Scouting BIOBUZZ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Big+Shoulders+Stencil+Display:wght@800;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+<header>
+  <img id="logo" alt="Logo Technomancers">
+  <div><h1><span class="t1">TECHNO</span><span class="t2">MANCERS</span></h1><p>SCOUTING · <b>#26978</b></p><span class="evchip" id="evtitle"></span></div>
+</header>
+<nav class="tabs">
+  <button data-t="a" class="on">Avaliar</button>
+  <button data-t="r">Ranking</button>
+  <button data-t="v">Avaliações</button>
+  <button data-t="c">Ajustes</button>
+</nav>
+<div class="card"><label for="evsel">Competição</label><div class="g2e"><select id="evsel"></select><button class="btn sec" id="evnew">＋ Nova</button></div><div id="evform" hidden style="margin-top:10px"><input id="evname" placeholder="Nome (ex: Sinos Valley)"><div class="acts"><button class="btn sec" id="evok">Criar</button><button class="btn sec" id="evcancel">Cancelar</button></div></div><div class="msg" id="banner" style="color:var(--mu)"></div></div>
+
+<section id="t-a">
+  <div class="card">
+    <h2>Equipe observada</h2>
+    <div class="g2">
+      <div><label for="fnum">Número</label><input id="fnum" inputmode="numeric" placeholder="ex: 12345"><div class="msg" id="fhint" style="color:var(--mu)"></div></div>
+      <div><label for="fmatch">Partida (opcional)</label><input id="fmatch" placeholder="ex: Q12"></div>
+    </div>
+    <div style="margin-top:10px"><label for="fname">Nome da equipe</label><input id="fname" placeholder="ex: Robôs do Bairro"></div>
+    <div style="margin-top:10px"><label for="fscout">Quem está avaliando</label><input id="fscout" placeholder="seu nome"></div>
+  </div>
+  <div class="card"><h2>Desempenho do robô</h2><div id="cats"></div></div>
+  <div class="card"><h2>O que aconteceu na partida</h2><div class="flags" id="flags"></div>
+    <div style="margin-top:12px"><label for="fpts">Pontos que o robô aparentou fazer (opcional)</label><input id="fpts" inputmode="numeric" placeholder="ex: 45"></div>
+    <div style="margin-top:10px"><label for="fnote">Observações</label><textarea id="fnote" rows="3" placeholder="Pontos fortes, fracos, estratégia, mecanismos, se serve de aliança..."></textarea></div>
+  </div>
+  <div class="prev"><span>Nota desta avaliação</span><span class="badge na" id="prevb">–</span></div>
+  <button class="btn" id="save">Salvar avaliação</button>
+  <div class="msg" id="msg"></div>
+</section>
+
+<section id="t-r" hidden>
+  <div class="tools">
+    <input id="q" placeholder="Buscar número ou nome">
+    <select id="sort"></select>
+  </div>
+  <div id="list"></div>
+</section>
+
+<section id="t-v" hidden>
+  <div class="tools" style="grid-template-columns:1fr"><input id="vq" placeholder="Buscar número ou nome"></div>
+  <div id="vlist"></div>
+</section>
+
+<section id="t-c" hidden>
+  <div class="card">
+    <h2>Logo da equipe</h2>
+    <p style="margin:0 0 8px;color:var(--mu);font-size:.9rem">Escolha o arquivo da logo (pode salvar do Instagram da equipe). A logo fica salva para todos os scouts.</p>
+    <input type="file" id="logofile" accept="image/*">
+    <div class="acts"><button class="btn sec" id="logoreset">Voltar à logo padrão</button></div>
+  </div>
+  <div class="card">
+    <h2>Pesos da nota</h2>
+    <p style="margin:0 0 8px;color:var(--mu);font-size:.9rem">Define o quanto cada item pesa na nota final (0 = ignora). A nota é a média ponderada de todas as partidas observadas.</p>
+    <div id="weights"></div>
+    <div class="acts"><button class="btn sec" id="wreset">Restaurar pesos</button></div>
+  </div>
+  <div class="card">
+    <h2>Backup e junção de dados</h2>
+    <p style="margin:0 0 8px;color:var(--mu);font-size:.9rem">As avaliações já ficam na nuvem. Este código é só um backup extra da competição selecionada. Para outros scouts salvarem, compartilhe o link pelo botão Compartilhar do Claude como colaborador.</p>
+    <textarea id="bk" rows="4" placeholder="O código de backup aparece aqui"></textarea>
+    <div class="acts">
+      <button class="btn sec" id="bkgen">Gerar código</button>
+      <button class="btn sec" id="bkcopy">Copiar</button>
+      <button class="btn sec" id="bkimp">Importar (mesclar)</button>
+    </div>
+    <div class="msg" id="bkmsg"></div>
+  </div>
+  <div class="card">
+    <h2>Zona de perigo</h2>
+    <button class="btn sec danger" id="wipe">Apagar esta competição</button>
+  </div>
+</section>
+
+<footer>Pontuação baseada no manual BIOBUZZ · LEAVE 3 · PARK 5 · HIVE TIP 20 · FLOWER e GARDEN</footer>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
